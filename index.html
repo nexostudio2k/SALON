@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Arène Studio — Atelier de peluquería exclusivo para mujeres en Valladolid. Colorimetría de autor, tratamientos capilares de alta gama y estilismo personalizado." />
+  <title>Arène Studio — Valladolid</title>
+
+  <!-- Google Fonts: Bodoni Moda (Serif display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,300;0,6..96,400;1,6..96,300;1,6..96,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════════════════════════
+       VARIABLES — PALETA ARÈNE STUDIO
+       Concepto: blanco roto, negro cálido, único acento tostado arena.
+       ═══════════════════════════════════════════════════════════════ */
+    :root {
+      --bg:           #f9f7f4;
+      --bg-2:         #f0ece6;
+      --paper:        #ffffff;
+      --ink:          #1a1714;
+      --ink-soft:     #3d3730;
+      --ink-mute:     #8c8278;
+      --accent:       #b89a7a;   /* arena tostada — único acento */
+      --accent-dark:  #8f7358;
+      --accent-light: #d6c4ae;
+      --line:         rgba(26,23,20,0.09);
+
+      --ff-serif: 'Bodoni Moda', 'Didot', 'Georgia', serif;
+      --ff-sans:  'DM Sans', 'Helvetica Neue', sans-serif;
+
+      --max-w: 1240px;
+      --pad:   clamp(20px, 4vw, 56px);
+      --sec:   clamp(88px, 11vw, 148px);
+
+      --ease:  cubic-bezier(0.16, 1, 0.3, 1);
+      --t:     0.5s var(--ease);
+    }
+
+    /* ═══ RESET ═══ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--ff-sans);
+      font-weight: 300;
+      font-size: clamp(14.5px, 1.05vw, 16.5px);
+      line-height: 1.78;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    .wrap {
+      width: min(var(--max-w), 100% - var(--pad) * 2);
+      margin-inline: auto;
+    }
+
+    /* ── Utilidades de texto ── */
+    .eyebrow {
+      font-family: var(--ff-sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    .eyebrow--light { color: rgba(255,255,255,0.5); }
+
+    .h-display {
+      font-family: var(--ff-serif);
+      font-size: clamp(38px, 4.8vw, 64px);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: 0.01em;
+    }
+    .h-display em { font-style: italic; color: var(--accent-dark); }
+
+    .body-text {
+      font-size: clamp(14px, 1vw, 16px);
+      line-height: 1.88;
+      color: var(--ink-mute);
+    }
+
+    /* ── Reveal on scroll ── */
+    .r {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .85s var(--ease), transform .85s var(--ease);
+    }
+    .r.on  { opacity: 1; transform: none; }
+    .r.d1  { transition-delay: .10s; }
+    .r.d2  { transition-delay: .22s; }
+    .r.d3  { transition-delay: .34s; }
+    .r.d4  { transition-delay: .46s; }
+    @media (scripting: none) { .r { opacity: 1; transform: none; } }
+
+    /* ── Línea decorativa dorada ── */
+    .gold-rule {
+      display: block;
+      width: 36px; height: 1px;
+      background: var(--accent);
+      margin-bottom: 22px;
+    }
+
+    /* ══════════════════════════════════════════════════
+       CURSOR
+       ══════════════════════════════════════════════════ */
+    .cursor { position: fixed; top:0; left:0; pointer-events:none; z-index:9999; display:none; opacity:0; transition:opacity .3s; }
+    .cursor.rdy { opacity: 1; }
+    @media (hover:hover) and (pointer:fine) { .cursor { display:block; } }
+    .cur-dot { position:fixed; top:0; left:0; width:4px; height:4px; margin:-2px; background:var(--ink); border-radius:50%; pointer-events:none; will-change:transform; }
+    .cur-ring { position:fixed; top:0; left:0; width:28px; height:28px; margin:-14px; border:1px solid var(--accent); border-radius:50%; pointer-events:none; will-change:transform; transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),border-color .3s; }
+    .cursor.hl .cur-ring { width:44px; height:44px; margin:-22px; border-color:var(--ink); }
+    .has-cur, .has-cur a, .has-cur button { cursor: none; }
+
+    /* ══════════════════════════════════════════════════
+       VARIABLES METÁLICAS — tono bronce/latón cálido
+       ══════════════════════════════════════════════════ */
+    :root {
+      --bronze:       #8B6914;
+      --bronze-light: #C4973A;
+      --bronze-pale:  #D4AA6A;
+      --bronze-dim:   rgba(139,105,20,0.75);
+    }
+
+    /* ══════════════════════════════════════════════════
+       NAV — 3 columnas: izq | centro | dcha
+       FLOTANTE: siempre transparente, sin fondo ni líneas
+       ══════════════════════════════════════════════════ */
+    .nav {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 24px var(--pad);
+      overflow: visible;
+      background: transparent;
+      /* Sin transición de fondo — siempre flotante */
+      transition: padding .4s var(--ease);
+    }
+    /* Estado scroll: solo comprime el padding, NUNCA añade fondo */
+    .nav.solid {
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+
+    /* ── Columna izquierda ── */
+    .nav-left {
+      display: flex; align-items: center; gap: 16px;
+    }
+    .logo {
+      font-family: var(--ff-serif);
+      font-size: clamp(15px, 1.4vw, 18px);
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      color: #c6a55c;
+      transition: color .4s;
+      line-height: 1;
+    }
+    .nav.solid .logo { color: #c6a55c; }
+
+    /* ── Columna central: monograma circular ── */
+    .nav-logo-center {
+      display: flex; flex-direction: column; align-items: center;
+      text-decoration: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-monogram {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      border: 1.5px solid #c6a55c;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      transition: width .4s var(--ease), height .4s var(--ease),
+                  border-color .4s, box-shadow .4s;
+      box-shadow:
+        0 0 0 0.5px rgba(198,165,92,0.18),
+        inset 0 1px 0 rgba(198,165,92,0.10);
+      flex-shrink: 0;
+    }
+    .nav-monogram.is-compact {
+      width: 40px; height: 40px;
+    }
+    .nav-monogram::before {
+      content: '';
+      position: absolute; inset: 5px;
+      border-radius: 50%;
+      border: 0.5px solid rgba(198,165,92,0.28);
+      transition: inset .4s var(--ease);
+    }
+    .nav-monogram.is-compact::before { inset: 3px; }
+
+    .nav-monogram-letter {
+      font-family: var(--ff-serif);
+      font-size: 28px;
+      font-weight: 300;
+      line-height: 1;
+      color: #c6a55c;
+      letter-spacing: 0.04em;
+      transition: font-size .4s var(--ease);
+    }
+    .nav-monogram.is-compact .nav-monogram-letter { font-size: 18px; }
+
+    /* ── Columna derecha: links + botón ── */
+    .nav-right {
+      display: flex; align-items: center;
+      gap: clamp(18px, 2vw, 28px);
+      justify-content: flex-end;
+    }
+    .nav-links {
+      display: flex; gap: clamp(18px, 2vw, 32px); align-items: center;
+    }
+    .nav-links a {
+      font-size: 10.5px; font-weight: 400;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: #c6a55c;
+      position: relative;
+      transition: color .3s;
+    }
+    .nav-links a::after {
+      content:''; position:absolute; bottom:-3px; left:0; right:0;
+      height:1px; background:#c6a55c;
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .35s var(--ease);
+    }
+    .nav-links a:hover { color: #e0c07a; }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* BOTÓN PÍLDORA BLANCA — estilo Gielly Green */
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--ff-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      background-color: #ffffff;
+      color: var(--ink);
+      border: none;
+      border-radius: 50px;
+      white-space: nowrap;
+      transition: background .25s, color .25s, box-shadow .25s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .nav-btn:hover {
+      background-color: var(--bg-2);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    }
+
+    /* Hamburger — siempre blanco (sobre hero oscuro) */
+    .burger {
+      display: none; background:none; border:none;
+      width:28px; height:16px;
+      flex-direction:column; justify-content:space-between;
+      cursor:pointer; padding:0;
+    }
+    .burger span { display:block; height:1px; background:rgba(255,255,255,0.9); transition:transform .4s var(--ease),opacity .3s; }
+    .burger.open span:nth-child(1) { transform:translateY(7.5px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity:0; }
+    .burger.open span:nth-child(3) { transform:translateY(-7.5px) rotate(-45deg); }
+    @media (max-width:860px) {
+      .nav-links { display:none; }
+      .nav-btn { display:none; }
+      .burger { display:flex; }
+      .nav { grid-template-columns: auto 1fr auto; }
+      .nav-left { order:1; }
+      .nav-logo-center { order:2; justify-self:center; }
+      .nav-right { order:3; justify-content:flex-end; }
+    }
+    @media (max-width:480px) {
+      .logo { display:none; }
+    }
+
+    /* Menú móvil */
+    .mob-menu {
+      position:fixed; inset:0; z-index:90;
+      background:var(--bg);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:36px;
+      opacity:0; pointer-events:none; transition:opacity .4s var(--ease);
+    }
+    .mob-menu.open { opacity:1; pointer-events:all; }
+    .mob-menu a { font-family:var(--ff-serif); font-size:clamp(30px,7vw,48px); font-weight:300; color:var(--ink); letter-spacing:0.04em; transition:color .3s; }
+    .mob-menu a:hover { color:var(--bronze); }
+
+    /* ══════════════════════════════════════════════════
+       1. HERO — IMAGEN ESTÁTICA 100VH
+       ══════════════════════════════════════════════════ */
+    .hero {
+      position: relative;
+      height: 100dvh; min-height: 640px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      align-items: stretch; justify-content: flex-end;
+    }
+
+    .hero-bg {
+      position: absolute; inset:0;
+      width:100%; height:100%;
+      object-fit: cover; object-position: center 30%;
+    }
+
+    /*
+      Overlay: SOLO en la zona inferior (último 30%)
+      El centro queda totalmente limpio — la imagen respira.
+    */
+    .hero-veil {
+      position: absolute; inset:0;
+      background: linear-gradient(180deg,
+        transparent 0%,
+        transparent 55%,
+        rgba(8,6,4,0.45) 78%,
+        rgba(8,6,4,0.72) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* Grano sutil */
+    .hero-grain {
+      position:absolute; inset:0; pointer-events:none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+      background-size:300px; opacity:.5;
+    }
+
+    /* Caption inferior — estilo Gielly Green: texto blanco, zona baja izquierda */
+    .hero-caption {
+      position: relative; z-index: 2;
+      padding: 0 var(--pad) clamp(40px, 5vw, 64px);
+      opacity: 0;
+      animation: up 1s var(--ease) .5s forwards;
+    }
+    .hero-caption-text {
+      font-family: var(--ff-sans);
+      font-size: clamp(13px, 1.15vw, 16px);
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.92);
+      text-shadow: 0 1px 12px rgba(0,0,0,0.45);
+      max-width: 640px;
+      line-height: 1.6;
+    }
+    .hero-caption-text strong {
+      font-weight: 500;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      font-size: 0.85em;
+    }
+
+    /* Scroll indicator */
+    .scroll-cue {
+      position:absolute; bottom:clamp(40px,5vw,64px); right: var(--pad);
+      z-index:2; display:flex; flex-direction:column; align-items:center; gap:10px;
+      opacity:0; animation: up .9s var(--ease) 1s forwards;
+    }
+    .scroll-cue span {
+      font-size:9.5px; letter-spacing:.28em; text-transform:uppercase;
+      color: rgba(255,255,255,0.45);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+    .scroll-line {
+      width:1px; height:46px;
+      background:linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+      animation:pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes up    { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
+    @keyframes pulse { 0%,100%{opacity:.35} 50%{opacity:.9} }
+
+    /* ══════════════════════════════════════════════════
+       BANDA — separador tipográfico
+       ══════════════════════════════════════════════════ */
+    .band {
+      border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+      padding:17px 0; overflow:hidden; background:var(--paper);
+    }
+    .band-track {
+      display:flex; gap:0; width:max-content;
+      animation: ticker 30s linear infinite;
+    }
+    .band-item {
+      display:flex; align-items:center; gap:28px; padding-right:28px;
+      white-space:nowrap;
+    }
+    .band-item span { font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-mute); }
+    .band-dot { width:3px; height:3px; background:var(--accent); border-radius:50%; flex-shrink:0; }
+    @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ══════════════════════════════════════════════════
+       2. SERVICIOS — EL ATELIER
+       ══════════════════════════════════════════════════ */
+    .services { padding: var(--sec) 0; background:var(--bg); }
+
+    .sec-header { text-align:center; max-width:540px; margin:0 auto 76px; }
+    .sec-header .gold-rule { margin-inline:auto; }
+
+    /* Grid 4 columnas → 2 → 1 */
+    .svc-grid {
+      display:grid;
+      grid-template-columns: repeat(4,1fr);
+      gap:1px; background:var(--line);
+      border:1px solid var(--line);
+    }
+    @media(max-width:960px){ .svc-grid{grid-template-columns:repeat(2,1fr);} }
+    @media(max-width:520px){ .svc-grid{grid-template-columns:1fr;} }
+
+    .svc {
+      background:var(--bg); padding:52px 36px 44px;
+      position:relative; overflow:hidden;
+      transition:background .4s var(--ease);
+    }
+    .svc::after {
+      content:''; position:absolute; top:0; left:0; right:0; height:2px;
+      background:var(--accent);
+      transform:scaleX(0); transform-origin:left;
+      transition:transform .5s var(--ease);
+    }
+    .svc:hover { background:var(--paper); }
+    .svc:hover::after { transform:scaleX(1); }
+
+    .svc-num {
+      font-family:var(--ff-serif); font-size:11px;
+      letter-spacing:.22em; color:var(--accent);
+      margin-bottom:32px; display:block;
+    }
+    .svc-name {
+      font-family:var(--ff-serif);
+      font-size:clamp(20px,2vw,26px);
+      font-weight:300; line-height:1.22;
+      color:var(--ink); margin-bottom:16px;
+    }
+    .svc-name em { font-style:italic; }
+    .svc-desc { font-size:13.5px; line-height:1.88; color:var(--ink-mute); margin-bottom:30px; }
+    .svc-more {
+      font-size:10.5px; font-weight:500;
+      letter-spacing:.18em; text-transform:uppercase; color:var(--ink-mute);
+      display:inline-flex; align-items:center; gap:9px;
+      transition:color .3s, gap .3s;
+    }
+    .svc-more::after { content:'→'; transition:transform .3s var(--ease); }
+    .svc:hover .svc-more { color:var(--accent-dark); gap:13px; }
+    .svc:hover .svc-more::after { transform:translateX(4px); }
+
+    /* ══════════════════════════════════════════════════
+       FRANJA SEPARADORA — foto ambiente horizontal
+       ══════════════════════════════════════════════════ */
+    .mid-image {
+      height: clamp(300px, 40vw, 540px);
+      overflow: hidden; position: relative;
+    }
+    .mid-image img {
+      width:100%; height:100%; object-fit:cover; object-position:center 40%;
+      transition:transform 1s var(--ease);
+    }
+    .mid-image:hover img { transform:scale(1.04); }
+    .mid-image-caption {
+      position:absolute; bottom:36px; right:var(--pad);
+      font-family:var(--ff-serif); font-style:italic;
+      font-size:clamp(18px,2.2vw,28px); font-weight:300;
+      color:rgba(255,255,255,0.82);
+      text-shadow:0 2px 20px rgba(0,0,0,0.35);
+      max-width:360px; text-align:right; line-height:1.35;
+    }
+
+    /* ══════════════════════════════════════════════════
+       3. EQUIPO
+       ══════════════════════════════════════════════════ */
+    .team { padding:var(--sec) 0; background:var(--paper); }
+
+    .team-head {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:40px; align-items:end; margin-bottom:72px;
+    }
+    @media(max-width:768px){ .team-head{grid-template-columns:1fr;gap:20px;} }
+
+    .team-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:36px; }
+    @media(max-width:768px){ .team-grid{grid-template-columns:1fr; gap:48px;} }
+
+    .team-card {
+      display:grid; grid-template-columns:1fr 1fr;
+      background:var(--bg); overflow:hidden;
+    }
+    @media(max-width:560px){ .team-card{grid-template-columns:1fr;} }
+
+    .team-img {
+      aspect-ratio:3/4; overflow:hidden;
+    }
+    .team-img img {
+      width:100%; height:100%; object-fit:cover; object-position:top center;
+      transition:transform .85s var(--ease); filter:saturate(.9);
+    }
+    .team-card:hover .team-img img { transform:scale(1.05); }
+
+    .team-body {
+      padding:40px 30px 40px 32px;
+      display:flex; flex-direction:column; justify-content:center;
+    }
+    .team-role { font-size:10px; letter-spacing:.26em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+    .team-name { font-family:var(--ff-serif); font-size:clamp(22px,2.2vw,28px); font-weight:300; line-height:1.2; color:var(--ink); margin-bottom:18px; letter-spacing:.02em; }
+    .team-name em { font-style:italic; display:block; font-size:.75em; color:var(--ink-mute); margin-top:3px; }
+    .team-bio { font-size:13px; line-height:1.88; color:var(--ink-mute); margin-bottom:24px; }
+    .team-tags { display:flex; flex-wrap:wrap; gap:7px; }
+    .tag {
+      font-size:9.5px; letter-spacing:.14em; text-transform:uppercase;
+      padding:5px 11px; border:1px solid var(--line);
+      color:var(--ink-mute); background:var(--paper);
+      transition:background .3s, color .3s, border-color .3s;
+    }
+    .team-card:hover .tag { background:var(--accent); color:#fff; border-color:var(--accent); }
+
+    /* ══════════════════════════════════════════════════
+       4. EL SALÓN — EXPERIENCIA
+       ══════════════════════════════════════════════════ */
+    .salon { padding:var(--sec) 0; background:var(--bg); }
+
+    .salon-inner {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:clamp(48px,7vw,108px); align-items:center;
+    }
+    @media(max-width:900px){ .salon-inner{grid-template-columns:1fr;} }
+
+    /* Visual con imagen flotante */
+    .salon-visual { position:relative; }
+    .salon-img-main { aspect-ratio:4/5; overflow:hidden; }
+    .salon-img-main img {
+      width:100%; height:100%; object-fit:cover;
+      transition:transform .9s var(--ease);
+    }
+    .salon-visual:hover .salon-img-main img { transform:scale(1.04); }
+
+    .salon-img-float {
+      position:absolute; bottom:-40px; right:-40px;
+      width:52%; aspect-ratio:5/4;
+      overflow:hidden; border:6px solid var(--paper);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.13);
+    }
+    .salon-img-float img { width:100%; height:100%; object-fit:cover; }
+    @media(max-width:900px){ .salon-img-float{display:none;} }
+
+    .salon-text { padding-bottom:40px; }
+    .salon-quote {
+      font-family:var(--ff-serif); font-style:italic;
+      font-size:clamp(22px,2.4vw,32px); font-weight:300;
+      line-height:1.38; color:var(--ink-soft);
+      padding-left:24px; border-left:2px solid var(--accent);
+      margin-bottom:32px;
+    }
+    .salon-p { font-size:clamp(13.5px,1vw,15.5px); line-height:1.92; color:var(--ink-mute); margin-bottom:18px; }
+
+    .amenities { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:40px; }
+    @media(max-width:480px){ .amenities{grid-template-columns:1fr;} }
+    .am {
+      display:flex; align-items:flex-start; gap:14px;
+    }
+    .am-icon { width:20px; height:20px; flex-shrink:0; margin-top:2px; color:var(--accent); }
+    .am-text strong { display:block; font-size:11px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); margin-bottom:5px; }
+    .am-text { font-size:12.5px; line-height:1.68; color:var(--ink-mute); }
+
+    /* ══════════════════════════════════════════════════
+       CTA BAND
+       ══════════════════════════════════════════════════ */
+    .cta-sec {
+      padding:clamp(80px,10vw,130px) 0;
+      background:var(--ink); text-align:center;
+      position:relative; overflow:hidden;
+    }
+    .cta-sec::before {
+      content:'A'; font-family:var(--ff-serif);
+      font-size:clamp(280px,38vw,520px); font-weight:300;
+      color:rgba(255,255,255,0.025);
+      position:absolute; top:50%; left:50%;
+      transform:translate(-50%,-50%);
+      pointer-events:none; user-select:none; line-height:1;
+    }
+    .cta-sec .eyebrow { color:var(--accent-light); margin-bottom:18px; display:block; }
+    .cta-title {
+      font-family:var(--ff-serif);
+      font-size:clamp(34px,4.5vw,58px); font-weight:300;
+      line-height:1.1; letter-spacing:.02em; color:#fff;
+      margin-bottom:18px; max-width:520px; margin-inline:auto;
+    }
+    .cta-title em { font-style:italic; color:var(--accent-light); }
+    .cta-sub { font-size:14px; color:rgba(255,255,255,0.45); margin-bottom:48px; }
+    .cta-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+
+    .btn { display:inline-block; font-family:var(--ff-sans); font-size:10.5px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; padding:15px 38px; transition:background .32s,color .32s,border-color .32s; }
+    .btn-gold { background:var(--accent); color:#fff; border:1px solid var(--accent); }
+    .btn-gold:hover { background:var(--accent-dark); border-color:var(--accent-dark); }
+    .btn-outline { background:transparent; color:rgba(255,255,255,.7); border:1px solid rgba(255,255,255,.28); }
+    .btn-outline:hover { color:#fff; border-color:rgba(255,255,255,.7); }
+    .btn-ink { background:transparent; color:var(--ink); border:1px solid var(--ink); }
+    .btn-ink:hover { background:var(--ink); color:#fff; }
+
+    /* ══════════════════════════════════════════════════
+       5. FOOTER
+       ══════════════════════════════════════════════════ */
+    .footer {
+      background:var(--bg-2);
+      border-top:1px solid var(--line);
+      padding:clamp(64px,8vw,104px) 0 40px;
+    }
+
+    .footer-grid {
+      display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+      gap:clamp(28px,4vw,56px); margin-bottom:64px;
+    }
+    @media(max-width:960px){ .footer-grid{grid-template-columns:1fr 1fr;} .footer-brand{grid-column:1/-1;} }
+    @media(max-width:520px){ .footer-grid{grid-template-columns:1fr;} .footer-brand{grid-column:auto;} }
+
+    .footer-logo {
+      font-family:var(--ff-serif); font-size:24px; font-weight:300;
+      letter-spacing:.12em; color:var(--ink); display:block; margin-bottom:6px;
+    }
+    .footer-logo-sub {
+      font-size:9px; letter-spacing:.28em; text-transform:uppercase; color:var(--ink-mute);
+      display:block; margin-bottom:22px;
+    }
+    .footer-brand p { font-size:13px; line-height:1.88; color:var(--ink-mute); max-width:280px; margin-bottom:32px; }
+
+    /* Widget reservas */
+    .booking-box {
+      background:var(--paper); border:1px solid var(--line);
+      padding:18px 22px; display:flex; align-items:center;
+      justify-content:space-between; gap:16px; max-width:310px;
+    }
+    .booking-txt strong { display:block; font-size:10.5px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--ink); margin-bottom:4px; }
+    .booking-txt { font-size:12px; color:var(--ink-mute); line-height:1.5; }
+    .booking-btn {
+      flex-shrink:0; background:var(--accent); color:#fff; border:none;
+      padding:10px 18px; font-family:var(--ff-sans); font-size:9.5px;
+      letter-spacing:.18em; text-transform:uppercase; cursor:pointer; white-space:nowrap;
+      transition:background .3s;
+    }
+    .booking-btn:hover { background:var(--accent-dark); }
+
+    .footer-col h5 { font-size:10.5px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--ink); margin-bottom:22px; }
+    .footer-col li { margin-bottom:11px; }
+    .footer-col li a, .footer-col li span { font-size:13px; color:var(--ink-mute); transition:color .3s; line-height:1.6; }
+    .footer-col li a:hover { color:var(--accent-dark); }
+
+    .hours { display:flex; justify-content:space-between; gap:12px; font-size:12.5px; color:var(--ink-mute); padding:8px 0; border-bottom:1px solid var(--line); }
+    .hours:last-of-type { border:none; }
+    .hours .d { color:var(--ink-soft); }
+
+    .socials { display:flex; flex-direction:column; gap:11px; }
+    .soc-link { display:flex; align-items:center; gap:12px; font-size:13px; color:var(--ink-mute); transition:color .3s; }
+    .soc-link:hover { color:var(--accent-dark); }
+    .soc-link svg { width:15px; height:15px; flex-shrink:0; }
+
+    .footer-bottom {
+      border-top:1px solid var(--line); padding-top:26px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; flex-wrap:wrap;
+    }
+    .copy { font-size:11.5px; color:var(--ink-mute); letter-spacing:.04em; }
+    .legal { display:flex; gap:22px; }
+    .legal a { font-size:11.5px; color:var(--ink-mute); transition:color .3s; }
+    .legal a:hover { color:var(--ink); }
+
+    /* ══════════════════════════════════════════════════
+       MODAL DE RESERVA — ventana emergente elegante
+       ══════════════════════════════════════════════════ */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      z-index: 2000;
+      background: rgba(10, 8, 6, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: clamp(16px, 3vw, 40px);
+      opacity: 0; pointer-events: none;
+      transition: opacity .4s var(--ease);
+    }
+    .modal-backdrop.is-open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: var(--paper);
+      width: 100%; max-width: 560px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      padding: clamp(32px, 5vw, 52px) clamp(28px, 5vw, 48px);
+      position: relative;
+      transform: translateY(24px);
+      transition: transform .45s var(--ease);
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-light) transparent;
+    }
+    .modal-backdrop.is-open .modal { transform: translateY(0); }
+    .modal::-webkit-scrollbar { width: 4px; }
+    .modal::-webkit-scrollbar-track { background: transparent; }
+    .modal::-webkit-scrollbar-thumb { background: var(--accent-light); border-radius: 2px; }
+
+    .modal::before {
+      content: '';
+      display: block;
+      width: 36px; height: 1px;
+      background: #c6a55c;
+      margin-bottom: 24px;
+    }
+
+    .modal-close {
+      position: absolute; top: 20px; right: 20px;
+      background: none; border: none; cursor: pointer;
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ink-mute);
+      transition: color .25s, transform .25s;
+      padding: 0;
+    }
+    .modal-close:hover { color: var(--ink); transform: rotate(90deg); }
+    .modal-close svg { width: 16px; height: 16px; }
+
+    .modal-header { margin-bottom: 28px; }
+    .modal-eyebrow {
+      font-family: var(--ff-sans);
+      font-size: 9.5px; font-weight: 500;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: #c6a55c; display: block; margin-bottom: 10px;
+    }
+    .modal-title {
+      font-family: var(--ff-serif);
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 300; line-height: 1.15;
+      color: var(--ink);
+    }
+    .modal-title em { font-style: italic; }
+
+    .modal-form { display: flex; flex-direction: column; gap: 18px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-label {
+      font-family: var(--ff-sans);
+      font-size: 9.5px; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+
+    .form-input, .form-select {
+      font-family: var(--ff-sans);
+      font-size: 14px; font-weight: 300;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 0;
+      padding: 12px 14px;
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      outline: none;
+      transition: border-color .25s, background .25s;
+    }
+    .form-input:focus, .form-select:focus {
+      border-color: #c6a55c;
+      background: var(--paper);
+    }
+    .form-input::placeholder { color: var(--ink-mute); opacity: .55; }
+
+    .form-select-wrap { position: relative; }
+    .form-select-wrap::after {
+      content: '';
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      width: 0; height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid var(--ink-mute);
+      pointer-events: none;
+    }
+
+    .form-input[type="date"]::-webkit-calendar-picker-indicator,
+    .form-input[type="time"]::-webkit-calendar-picker-indicator {
+      opacity: 0.4; cursor: pointer;
+    }
+
+    .form-divider { height: 1px; background: var(--line); margin: 4px 0; }
+
+    .form-note {
+      font-size: 11.5px; color: var(--ink-mute);
+      line-height: 1.65; padding: 12px 14px;
+      background: var(--bg-2); border-left: 2px solid #c6a55c;
+    }
+
+    .form-submit {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      font-family: var(--ff-sans);
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.20em; text-transform: uppercase;
+      padding: 15px 40px;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 6px;
+      transition: background .28s, box-shadow .28s;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.14);
+    }
+    .form-submit:hover {
+      background: var(--ink-soft);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.22);
+    }
+    .form-submit svg { width: 14px; height: 14px; opacity: .8; flex-shrink: 0; }
+
+    .modal-success { display: none; text-align: center; padding: 24px 0; }
+    .modal-success.is-shown { display: block; }
+    .modal-success-icon {
+      width: 52px; height: 52px;
+      border: 1.5px solid #c6a55c;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      color: #c6a55c;
+    }
+    .modal-success-icon svg { width: 22px; height: 22px; }
+    .modal-success h3 {
+      font-family: var(--ff-serif);
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 300; color: var(--ink); margin-bottom: 12px;
+    }
+    .modal-success p { font-size: 14px; color: var(--ink-mute); line-height: 1.7; }
+
+    /* ══════════════════════════════════════════════════
+       BOTÓN FLOTANTE RESERVAR — sticky bottom
+       Aparece con fade-in al pasar el hero, estilo píldora oscura
+       ══════════════════════════════════════════════════ */
+    .sticky-book {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--ff-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 14px 32px;
+      background: #1a1714;
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      white-space: nowrap;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.28), 0 1px 4px rgba(0,0,0,0.14);
+      /* Oculto inicialmente */
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .45s var(--ease), transform .45s var(--ease), background .25s, box-shadow .25s;
+      /* Empieza ligeramente bajado para el fade-in */
+      transform: translateX(-50%) translateY(8px);
+    }
+    .sticky-book.is-visible {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateX(-50%) translateY(0);
+    }
+    .sticky-book:hover {
+      background: #2e2822;
+      box-shadow: 0 6px 32px rgba(0,0,0,0.36);
+    }
+    .sticky-book svg {
+      width: 14px; height: 14px;
+      flex-shrink: 0;
+      opacity: .85;
+    }
+    /* En móvil, reducir padding para que quepa bien */
+    @media (max-width: 480px) {
+      .sticky-book { padding: 13px 24px; font-size: 10px; }
+    }
+
+    /* ══════════════════════════════════════════════════
+       CHATBOT — ASISTENTE VIRTUAL ARÈNE
+       ══════════════════════════════════════════════════ */
+
+    /* Botón flotante launcher — esquina inferior derecha */
+    .chat-launcher {
+      position: fixed;
+      bottom: 30px; right: 28px;
+      z-index: 1200;
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 1.5px solid #c6a55c;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.16), 0 1px 4px rgba(0,0,0,0.08);
+      transition: transform .3s var(--ease), box-shadow .3s;
+      color: #c6a55c;
+    }
+    .chat-launcher:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 28px rgba(0,0,0,0.22);
+    }
+    .chat-launcher svg { width: 22px; height: 22px; }
+    /* Punto de notificación */
+    .chat-launcher::after {
+      content: '';
+      position: absolute; top: 6px; right: 6px;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #c6a55c;
+      border: 1.5px solid var(--paper);
+    }
+    .chat-launcher.is-open::after { display: none; }
+
+    /* Ventana de chat */
+    .chat-window {
+      position: fixed;
+      bottom: 94px; right: 28px;
+      z-index: 1200;
+      width: clamp(300px, 90vw, 360px);
+      max-height: 520px;
+      background: var(--paper);
+      border: 1px solid rgba(198,165,92,0.22);
+      box-shadow: 0 12px 48px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.08);
+      display: flex; flex-direction: column;
+      opacity: 0; pointer-events: none;
+      transform: translateY(12px) scale(0.97);
+      transform-origin: bottom right;
+      transition: opacity .35s var(--ease), transform .35s var(--ease);
+    }
+    .chat-window.is-open {
+      opacity: 1; pointer-events: all;
+      transform: translateY(0) scale(1);
+    }
+    @media (max-width: 420px) {
+      .chat-window { right: 12px; bottom: 88px; width: calc(100vw - 24px); }
+      .chat-launcher { right: 16px; }
+    }
+
+    /* Cabecera del chat */
+    .chat-header {
+      padding: 16px 18px 14px;
+      border-bottom: 1px solid rgba(198,165,92,0.18);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .chat-header-info { display: flex; align-items: center; gap: 10px; }
+    .chat-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d4aa6a 0%, #8b6914 100%);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .chat-avatar svg { width: 16px; height: 16px; color: #fff; }
+    .chat-header-text { line-height: 1.2; }
+    .chat-title {
+      font-family: var(--ff-serif);
+      font-size: 14px; font-weight: 300;
+      color: var(--ink); letter-spacing: 0.02em;
+    }
+    .chat-status {
+      font-size: 9.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: #c6a55c;
+    }
+    .chat-close {
+      background: none; border: none; cursor: pointer;
+      color: var(--ink-mute); padding: 4px;
+      transition: color .2s, transform .2s;
+      display: flex;
+    }
+    .chat-close:hover { color: var(--ink); transform: rotate(90deg); }
+    .chat-close svg { width: 14px; height: 14px; }
+
+    /* Cuerpo de mensajes */
+    .chat-body {
+      flex: 1; overflow-y: auto; padding: 16px 14px;
+      display: flex; flex-direction: column; gap: 12px;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-light) transparent;
+    }
+    .chat-body::-webkit-scrollbar { width: 3px; }
+    .chat-body::-webkit-scrollbar-thumb { background: var(--accent-light); border-radius: 2px; }
+
+    /* Burbujas */
+    .chat-msg {
+      display: flex; flex-direction: column; max-width: 86%;
+    }
+    .chat-msg.bot { align-self: flex-start; }
+    .chat-msg.user { align-self: flex-end; }
+
+    .chat-bubble {
+      padding: 10px 14px;
+      font-size: 13px; line-height: 1.65; font-weight: 300;
+    }
+    .bot .chat-bubble {
+      background: var(--bg-2);
+      color: var(--ink);
+      border-radius: 0 10px 10px 10px;
+    }
+    .user .chat-bubble {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 10px 10px 0 10px;
+      font-size: 12.5px;
+    }
+
+    /* Indicador de escritura */
+    .chat-typing { display: flex; align-items: center; gap: 4px; padding: 12px 14px; }
+    .chat-typing span {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #c6a55c; display: block;
+      animation: typingDot .9s ease-in-out infinite;
+    }
+    .chat-typing span:nth-child(2) { animation-delay: .15s; }
+    .chat-typing span:nth-child(3) { animation-delay: .30s; }
+    @keyframes typingDot {
+      0%,60%,100% { transform: translateY(0); opacity: .4; }
+      30%          { transform: translateY(-5px); opacity: 1; }
+    }
+
+    /* Botones de opciones */
+    .chat-options {
+      display: flex; flex-wrap: wrap; gap: 7px;
+      padding: 0 14px 14px;
+      flex-shrink: 0;
+    }
+    .chat-opt-btn {
+      font-family: var(--ff-sans);
+      font-size: 11px; font-weight: 400;
+      letter-spacing: 0.10em;
+      padding: 7px 14px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid rgba(198,165,92,0.45);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background .22s, color .22s, border-color .22s;
+      white-space: nowrap;
+    }
+    .chat-opt-btn:hover {
+      background: #c6a55c; color: #fff; border-color: #c6a55c;
+    }
+
+    /* Botón reservar este estilo dentro del chat */
+    .chat-book-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--ff-sans);
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 11px 22px;
+      background: var(--ink); color: #fff;
+      border: none; border-radius: 50px;
+      cursor: pointer;
+      margin: 6px 0 2px;
+      transition: background .25s, box-shadow .25s;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.14);
+      width: 100%;
+      justify-content: center;
+    }
+    .chat-book-btn:hover {
+      background: var(--ink-soft);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.2);
+    }
+    .chat-book-btn svg { width: 13px; height: 13px; opacity: .8; }
+
+    /* Nota final del chat */
+    .chat-note {
+      font-size: 10.5px; color: var(--ink-mute);
+      line-height: 1.55; padding: 0 14px 14px;
+      text-align: center;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ══ CURSOR ══ -->
+  <div class="cursor" data-cursor aria-hidden="true">
+    <span class="cur-dot"></span>
+    <span class="cur-ring"></span>
+  </div>
+
+  <!-- ══ MENÚ MÓVIL ══ -->
+  <div class="mob-menu" id="mobMenu" role="dialog" aria-modal="true" aria-label="Menú">
+    <a href="#servicios" data-mlink>Servicios</a>
+    <a href="#equipo" data-mlink>El Equipo</a>
+    <a href="#salon" data-mlink>El Salón</a>
+    <a href="booking.html" data-mlink data-booking>Reservar</a>
+  </div>
+
+  <!-- ══ NAV — 3 columnas ══ -->
+  <header class="nav" id="nav">
+
+    <!-- Izquierda: hamburger (móvil) + nombre de marca -->
+    <div class="nav-left">
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobMenu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="#" class="logo" aria-label="Arène Studio — Inicio">Arène Studio</a>
+    </div>
+
+    <!-- Centro: LOGOTIPO CIRCULAR monograma A -->
+    <a href="#" class="nav-logo-center" aria-label="Arène Studio — Inicio">
+      <div class="nav-monogram" id="navMonogram" aria-hidden="true">
+        <span class="nav-monogram-letter">A</span>
+      </div>
+    </a>
+
+    <!-- Derecha: links de navegación + botón CTA -->
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#equipo">El Equipo</a>
+        <a href="#salon">El Salón</a>
+      </nav>
+      <a href="booking.html" class="nav-btn" data-booking>Reservar Cita</a>
+    </div>
+
+  </header>
+
+  <main>
+
+    <!-- ══════════════════════════════════════════════
+         1. HERO — IMAGEN ESTÁTICA 100VH
+         ══════════════════════════════════════════════ -->
+    <section class="hero" id="inicio" aria-label="Portada">
+
+      <img
+        class="hero-bg"
+        src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1920&q=80"
+        alt="Estilista trabajando en Arène Studio, Valladolid"
+        fetchpriority="high"
+      />
+
+      <div class="hero-veil" aria-hidden="true"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
+
+      <!-- Texto inferior izquierda — estilo Gielly Green -->
+      <div class="hero-caption">
+        <p class="hero-caption-text">
+          <strong>Arène Studio en Valladolid</strong> — Una experiencia de salón sin igual.
+        </p>
+      </div>
+
+      <!-- Indicador de scroll, esquina inferior derecha -->
+      <div class="scroll-cue" aria-hidden="true">
+        <span>Descubrir</span>
+        <div class="scroll-line"></div>
+      </div>
+
+    </section>
+
+    <!-- ══ BANDA MARQUEE ══ -->
+    <div class="band" aria-hidden="true">
+      <div class="band-track">
+        <div class="band-item"><span>Colorimetría de Autor</span><span class="band-dot"></span></div>
+        <div class="band-item"><span>Tratamientos Premium</span><span class="band-dot"></span></div>
+        <div class="band-item"><span>Estilismo Personalizado</span><span class="band-dot"></span></div>
+        <div class="band-item"><span>Ritual Capilar</span><span class="band-dot"></span></div>
+        <div class="band-item"><span>Solo para Mujeres</span><span class="band-dot"></span></div>
+        <div class="band-item"><span>Valladolid</span><span class="band-dot"></span></div>
+        <div class="band-item"><span>Colorimetría de Autor</span><span class="band-dot"></span></div>
+        <div class="band-item"><span>Tratamientos Premium</span><span class="band-dot"></span></div>
+        <div class="band-item"><span>Estilismo Personalizado</span><span class="band-dot"></span></div>
+        <div class="band-item"><span>Ritual Capilar</span><span class="band-dot"></span></div>
+        <div class="band-item"><span>Solo para Mujeres</span><span class="band-dot"></span></div>
+        <div class="band-item"><span>Valladolid</span><span class="band-dot"></span></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         2. SERVICIOS — EL ATELIER
+         ══════════════════════════════════════════════ -->
+    <section class="services" id="servicios" aria-labelledby="svc-title">
+      <div class="wrap">
+
+        <div class="sec-header">
+          <span class="gold-rule r"></span>
+          <p class="eyebrow r d1">El Atelier · Nuestros Servicios</p>
+          <h2 class="h-display r d2" id="svc-title" style="margin-top:16px;">
+            Cada visita,<br><em>una obra única.</em>
+          </h2>
+          <p class="body-text r d3" style="margin-top:18px; max-width:430px; margin-inline:auto;">
+            Nuestro trabajo nace de escucharte. Cada servicio se concibe a medida, uniendo la técnica más avanzada con un profundo respeto por tu identidad.
+          </p>
+        </div>
+
+        <div class="svc-grid">
+
+          <article class="svc r d1">
+            <span class="svc-num">01</span>
+            <h3 class="svc-name">Colorimetría<br><em>de Autor</em></h3>
+            <p class="svc-desc">
+              Formulaciones exclusivas, técnicas de balayage artesanal y babylights de alta precisión. Cada matiz está pensado para realzar tu tono natural con una luminosidad que dura.
+            </p>
+            <span class="svc-more">Más información</span>
+          </article>
+
+          <article class="svc r d2">
+            <span class="svc-num">02</span>
+            <h3 class="svc-name">Tratamientos<br><em>Capilares Premium</em></h3>
+            <p class="svc-desc">
+              Protocolos de restauración intensiva con activos de última generación. Desde queratinas terapéuticas hasta hidratación molecular. Tu cabello, renacido en cada sesión.
+            </p>
+            <span class="svc-more">Más información</span>
+          </article>
+
+          <article class="svc r d3">
+            <span class="svc-num">03</span>
+            <h3 class="svc-name">Corte &<br><em>Estilismo</em></h3>
+            <p class="svc-desc">
+              El corte como arquitectura. Estudiamos tu estructura facial y movimiento natural para crear siluetas que te definan con precisión absoluta. Siempre tú, siempre perfecta.
+            </p>
+            <span class="svc-more">Más información</span>
+          </article>
+
+          <article class="svc r d4">
+            <span class="svc-num">04</span>
+            <h3 class="svc-name">Ritual<br><em>Novia & Evento</em></h3>
+            <p class="svc-desc">
+              Una producción capilar impecable para el día que mereces. Trabajamos con un único objetivo: que cada detalle sea perfecto, desde la primera prueba hasta el momento en que brilles.
+            </p>
+            <span class="svc-more">Más información</span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FRANJA IMAGEN HORIZONTAL ══ -->
+    <div class="mid-image">
+      <!--
+        Interior de salón de peluquería de lujo, minimalista, tonos neutros.
+        Foto: © Adam Winger / Unsplash
+      -->
+      <img
+        src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1920&q=80"
+        alt="Interior del atelier Arène Studio, Valladolid"
+        loading="lazy"
+      />
+      <p class="mid-image-caption">
+        "El lujo es el silencio.<br>El espacio que solo existe para ti."
+      </p>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         3. EQUIPO — LOS EXPERTOS
+         ══════════════════════════════════════════════ -->
+    <section class="team" id="equipo" aria-labelledby="team-title">
+      <div class="wrap">
+
+        <div class="team-head">
+          <div>
+            <span class="gold-rule r"></span>
+            <p class="eyebrow r d1">Los Expertos · Nuestro Equipo</p>
+            <h2 class="h-display r d2" id="team-title" style="margin-top:16px;">
+              Maestría<br><em>en cada gesto.</em>
+            </h2>
+          </div>
+          <p class="body-text r d3" style="text-align:left; margin:0;">
+            Cada profesional de Arène Studio ha sido formado en los ateliers más exigentes de Europa. La diferencia entre un buen corte y uno perfecto es la persona que lo firma.
+          </p>
+        </div>
+
+        <div class="team-grid">
+
+          <article class="team-card r d1">
+            <div class="team-img">
+              <!--
+                Mujer estilista, profesional, entorno estudio elegante.
+                Foto: © Darshan Patel / Unsplash
+              -->
+              <img
+                src="https://images.unsplash.com/photo-1559599101-f09722fb4948?auto=format&fit=crop&w=800&q=80"
+                alt="Elena Fuentes, Directora Artística de Arène Studio"
+                loading="lazy"
+              />
+            </div>
+            <div class="team-body">
+              <span class="team-role">Directora Artística</span>
+              <h3 class="team-name">Elena<br><em>Fuentes</em></h3>
+              <p class="team-bio">
+                Formada en Vidal Sassoon London y con más de 14 años en los salones más exclusivos de Madrid. Elena posee el don de leer cada personalidad y traducirla en una propuesta capilar que trasciende la tendencia.
+              </p>
+              <div class="team-tags">
+                <span class="tag">Colorimetría</span>
+                <span class="tag">Balayage</span>
+                <span class="tag">Dirección</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="team-card r d2">
+            <div class="team-img">
+              <img
+                src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=600&auto=format&fit=crop"
+                alt="Juan Pérez, Peluquero y Estilista de Arène Studio"
+                loading="lazy"
+              />
+            </div>
+            <div class="team-body">
+              <span class="team-role">Peluquero & Estilista</span>
+              <h3 class="team-name">Juan<br><em>Pérez</em></h3>
+              <p class="team-bio">
+                Peluquero y estilista especialista en colorimetría de vanguardia y corte técnico. Juan aporta un toque moderno y preciso a cada estilo, combinando técnica avanzada con una sensibilidad artística única.
+              </p>
+              <div class="team-tags">
+                <span class="tag">Colorimetría</span>
+                <span class="tag">Corte Técnico</span>
+                <span class="tag">Estilismo</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         4. EL SALÓN — LA EXPERIENCIA
+         ══════════════════════════════════════════════ -->
+    <section class="salon" id="salon" aria-labelledby="salon-title">
+      <div class="wrap">
+        <div class="salon-inner">
+
+          <!-- Visual -->
+          <div class="salon-visual r">
+            <div class="salon-img-main">
+              <!--
+                Salón de peluquería de lujo, estética nórdica, interior cálido.
+                Foto: © Tim Mossholder / Unsplash
+              -->
+              <img
+                src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1000&q=80"
+                alt="Interior del salón Arène Studio en Valladolid"
+                loading="lazy"
+              />
+            </div>
+            <div class="salon-img-float">
+              <!--
+                Detalle — copa de champán en salón, elegancia, lujo.
+                Foto: © Alonso Reyes / Unsplash
+              -->
+              <img
+                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80"
+                alt="Detalle de bienvenida en Arène Studio"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <!-- Texto -->
+          <div class="salon-text">
+            <span class="gold-rule r"></span>
+            <p class="eyebrow r d1">La Experiencia · El Espacio</p>
+
+            <blockquote class="salon-quote r d2">
+              "Un santuario donde el tiempo se detiene y el bienestar comienza desde que cruzas la puerta."
+            </blockquote>
+
+            <p class="salon-p r d3">
+              Arène Studio no es un salón convencional. Es un refugio de privacidad total diseñado para que cada visita sea una pausa de lujo en el corazón de Valladolid. Nuestras cabinas individuales garantizan la discreción que mereces.
+            </p>
+
+            <p class="salon-p r d4">
+              Desde los sillones ergonómicos con función de masaje hasta la selección de tés de primera cosecha y champán de bienvenida, cada detalle ha sido elegido para elevar tu experiencia mucho más allá de un servicio capilar.
+            </p>
+
+            <div class="amenities">
+              <div class="am r d1">
+                <svg class="am-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                  <path d="M4 16V8Q4 4 10 4Q16 4 16 8V16"/><path d="M7 8Q10 6 13 8"/>
+                </svg>
+                <div class="am-text">
+                  <strong>Sillones Masaje</strong>
+                  Ergonomía premium con masaje integrado para un descanso total.
+                </div>
+              </div>
+              <div class="am r d2">
+                <svg class="am-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                  <path d="M5 15L5 9Q5 5 10 5Q15 5 15 9V15"/><path d="M3 15H17"/><path d="M15 9Q18 9 18 12Q18 15 15 15"/>
+                </svg>
+                <div class="am-text">
+                  <strong>Bebidas de Bienvenida</strong>
+                  Tés japoneses, infusiones botánicas y champán Blanc de Blancs.
+                </div>
+              </div>
+              <div class="am r d3">
+                <svg class="am-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                  <rect x="3" y="3" width="14" height="14" rx="2"/><path d="M3 8H17M8 3V8"/><circle cx="13" cy="13" r="2"/>
+                </svg>
+                <div class="am-text">
+                  <strong>Cabinas Privadas</strong>
+                  Espacios individuales donde la calma y la discreción son absolutas.
+                </div>
+              </div>
+              <div class="am r d4">
+                <svg class="am-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                  <path d="M10 2L12.5 8H18L13.5 11.5L15.5 18L10 14.5L4.5 18L6.5 11.5L2 8H7.5Z"/>
+                </svg>
+                <div class="am-text">
+                  <strong>Productos Exclusivos</strong>
+                  Líneas de cuidado capilar de alta gama disponibles para llevar.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CTA BAND ══ -->
+    <section class="cta-sec" id="reservar" aria-labelledby="cta-title">
+      <div class="wrap">
+        <span class="eyebrow r" style="color:var(--accent-light); display:block; margin-bottom:16px;">Reserva · Tu Momento</span>
+        <h2 class="cta-title r d1" id="cta-title">
+          Tu próxima<br><em>versión te espera.</em>
+        </h2>
+        <p class="cta-sub r d2">
+          Disponibilidad limitada. Reserva con antelación y asegura tu lugar en el atelier.
+        </p>
+        <div class="cta-btns r d3">
+          <a href="booking.html" class="btn btn-gold" data-booking>Reservar Cita</a>
+          <a href="mailto:hola@arenestudio.es" class="btn btn-outline">Escribir al Atelier</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════════════
+       5. FOOTER
+       ══════════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="wrap">
+
+      <div class="footer-grid">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+          <span class="footer-logo">Arène Studio</span>
+          <span class="footer-logo-sub">Atelier de Peluquería · Valladolid</span>
+          <p>
+            Salón de peluquería exclusivo para mujeres en el corazón de Valladolid. Un espacio donde la excelencia técnica y el cuidado más íntimo se fusionan en una experiencia sin igual.
+          </p>
+          <!--
+            MOTOR DE RESERVAS
+            ─────────────────
+            Sustituye este widget por tu sistema real:
+            · Fresha  →  fresha.com/business (gratuito)
+            · Booksy  →  booksy.com
+            · Treatwell → treatwell.es
+            · Acuity Scheduling (de pago, muy premium)
+            Pegan un botón JS o un iframe que va aquí.
+          -->
+          <div class="booking-box" role="complementary" aria-label="Reservas online">
+            <div class="booking-txt">
+              <strong>Reservas Online</strong>
+              Disponibilidad en tiempo real · 24h
+            </div>
+            <a href="booking.html" class="booking-btn" data-booking>Reservar Cita</a>
+          </div>
+        </div>
+
+        <!-- Servicios -->
+        <div class="footer-col">
+          <h5>Servicios</h5>
+          <ul>
+            <li><a href="#servicios">Colorimetría de Autor</a></li>
+            <li><a href="#servicios">Tratamientos Premium</a></li>
+            <li><a href="#servicios">Corte & Estilismo</a></li>
+            <li><a href="#servicios">Ritual Novia</a></li>
+            <li><a href="#servicios">Consultoría Capilar</a></li>
+          </ul>
+        </div>
+
+        <!-- Horarios -->
+        <div class="footer-col">
+          <h5>Horarios</h5>
+          <div class="hours"><span class="d">Lunes</span><span>Cerrado</span></div>
+          <div class="hours"><span class="d">Mar — Vie</span><span>10:00 – 20:00</span></div>
+          <div class="hours"><span class="d">Sábado</span><span>09:00 – 18:00</span></div>
+          <div class="hours"><span class="d">Domingo</span><span>Cerrado</span></div>
+        </div>
+
+        <!-- Contacto + Redes -->
+        <div class="footer-col">
+          <h5>Dónde Estamos</h5>
+          <ul style="margin-bottom:26px;">
+            <li><span>Calle Montero Calvo 12<br>47001 Valladolid</span></li>
+            <li style="margin-top:12px;"><a href="tel:+34983000000">+34 983 000 000</a></li>
+            <li><a href="mailto:hola@arenestudio.es">hola@arenestudio.es</a></li>
+          </ul>
+
+          <h5>Síguenos</h5>
+          <div class="socials">
+            <a href="#" class="soc-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <circle cx="12" cy="12" r="5"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+              @arenestudio.vll
+            </a>
+            <a href="#" class="soc-link" aria-label="Pinterest">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.87 6.39 9.29-.09-.78-.17-1.98.03-2.83l1.26-5.33s-.32-.64-.32-1.58c0-1.49.86-2.6 1.93-2.6.91 0 1.35.68 1.35 1.5 0 .91-.58 2.28-.88 3.55-.25 1.06.53 1.92 1.57 1.92 1.88 0 3.14-2.42 3.14-5.28 0-2.18-1.47-3.71-3.57-3.71-2.43 0-3.86 1.82-3.86 3.71 0 .73.28 1.52.63 1.95"/>
+              </svg>
+              Pinterest
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copy">&copy; 2025 Arène Studio · Valladolid · Todos los derechos reservados</p>
+        <nav class="legal" aria-label="Legal">
+          <a href="#">Privacidad</a>
+          <a href="#">Aviso Legal</a>
+          <a href="#">Cookies</a>
+        </nav>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════════
+       JAVASCRIPT — IIFE, sin type="module", sin librerías
+       ══════════════════════════════════════════════════ -->
+  <script>
+  (function () {
+    "use strict";
+
+    function safe(fn, n) {
+      try { fn(); } catch(e) { console.warn("[Arène] init/" + n, e); }
+    }
+
+    /* ── NAV: absolute sobre hero → fixed transparente al scroll + monograma compacto ── */
+    function initNav() {
+      var nav = document.getElementById("nav");
+      var monogram = document.getElementById("navMonogram");
+      if (!nav) return;
+      function upd() {
+        var scrolled = window.scrollY > 55;
+        /* Pasa a fixed en cuanto se empieza a hacer scroll, pero SIEMPRE transparente */
+        nav.style.position = scrolled ? "fixed" : "absolute";
+        nav.classList.toggle("solid", scrolled);
+        if (monogram) monogram.classList.toggle("is-compact", scrolled);
+      }
+      window.addEventListener("scroll", upd, { passive: true });
+      upd();
+    }
+
+    /* ── HAMBURGER ── */
+    function initBurger() {
+      var btn = document.getElementById("burger");
+      var menu = document.getElementById("mobMenu");
+      if (!btn || !menu) return;
+      function close() {
+        btn.classList.remove("open");
+        menu.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      }
+      btn.addEventListener("click", function () {
+        var o = btn.classList.toggle("open");
+        menu.classList.toggle("open", o);
+        btn.setAttribute("aria-expanded", o);
+        document.body.style.overflow = o ? "hidden" : "";
+      });
+      menu.querySelectorAll("[data-mlink]").forEach(function (l) { l.addEventListener("click", close); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    }
+
+    /* ── CURSOR ── */
+    function initCursor() {
+      var root = document.querySelector("[data-cursor]");
+      if (!root || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+      document.documentElement.classList.add("has-cur");
+      var ring = root.querySelector(".cur-ring");
+      var dot  = root.querySelector(".cur-dot");
+      var tx=0, ty=0, rx=0, ry=0, first=false;
+      window.addEventListener("mousemove", function (e) {
+        tx=e.clientX; ty=e.clientY;
+        if (dot) dot.style.transform = "translate3d("+tx+"px,"+ty+"px,0)";
+        if (!first) { first=true; rx=tx; ry=ty; if(ring) ring.style.transform="translate3d("+rx+"px,"+ry+"px,0)"; root.classList.add("rdy"); }
+      }, { passive:true });
+      (function tick() {
+        rx += (tx-rx)*0.13; ry += (ty-ry)*0.13;
+        if (ring) ring.style.transform = "translate3d("+rx+"px,"+ry+"px,0)";
+        requestAnimationFrame(tick);
+      })();
+      var SEL = ".svc, .team-card, .btn, a[href], button";
+      document.addEventListener("mouseover", function (e) { if (e.target.closest(SEL)) root.classList.add("hl"); });
+      document.addEventListener("mouseout",  function (e) { if (e.target.closest(SEL) && !e.relatedTarget?.closest?.(SEL)) root.classList.remove("hl"); });
+    }
+
+    /* ── REVEAL ON SCROLL ── */
+    function initReveal() {
+      var els = document.querySelectorAll(".r");
+      if (!els.length) return;
+      /* Safety: 6s fallback revela todo */
+      var safety = setTimeout(function () { els.forEach(function (e) { e.classList.add("on"); }); }, 6000);
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add("on");
+            obs.unobserve(en.target);
+            if (!document.querySelector(".r:not(.on)")) clearTimeout(safety);
+          }
+        });
+      }, { threshold: 0.04, rootMargin: "0px 0px -40px 0px" });
+      els.forEach(function (e) { obs.observe(e); });
+    }
+
+    /* ── PARALLAX SUAVE EN HERO IMAGE (desktop) ── */
+    function initParallax() {
+      var bg = document.querySelector(".hero-bg");
+      if (!bg || matchMedia("(hover:none)").matches) return;
+      window.addEventListener("scroll", function () {
+        var y = window.scrollY;
+        if (y < window.innerHeight * 1.5) {
+          bg.style.transform = "translateY(" + (y * 0.22) + "px)";
+        }
+      }, { passive:true });
+    }
+
+    /* ── TILT SUAVE EN CARDS DE SERVICIO (desktop) ── */
+    function initTilt() {
+      if (matchMedia("(hover:none)").matches) return;
+      document.querySelectorAll(".svc").forEach(function (c) {
+        c.addEventListener("mousemove", function (e) {
+          var r = c.getBoundingClientRect();
+          var dx = (e.clientX - (r.left + r.width/2))  / (r.width/2);
+          var dy = (e.clientY - (r.top  + r.height/2)) / (r.height/2);
+          c.style.transform = "perspective(900px) rotateY("+(dx*2.5)+"deg) rotateX("+(-dy*1.8)+"deg) translateZ(3px)";
+        });
+        c.addEventListener("mouseleave", function () { c.style.transform = ""; });
+      });
+    }
+
+    /* ── SMOOTH SCROLL ── */
+    function initScroll() {
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          var t = document.querySelector(this.getAttribute("href"));
+          if (!t) return;
+          e.preventDefault();
+          window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 76, behavior:"smooth" });
+        });
+      });
+    }
+
+    /* ── BOTÓN FLOTANTE RESERVAR — aparece al pasar el hero ── */
+    function initStickyBook() {
+      var btn = document.getElementById("stickyBook");
+      var hero = document.getElementById("inicio");
+      if (!btn || !hero) return;
+      function upd() {
+        var heroBottom = hero.getBoundingClientRect().bottom;
+        btn.classList.toggle("is-visible", heroBottom < 0);
+      }
+      window.addEventListener("scroll", upd, { passive: true });
+      upd();
+    }
+
+    /* ── MODAL DE RESERVA ── */
+    function initModal() {
+      var backdrop = document.getElementById("bookingModal");
+      var closeBtn = document.getElementById("modalClose");
+      var form     = document.getElementById("bookingForm");
+      var success  = document.getElementById("bookingSuccess");
+      var catSel   = document.getElementById("fCategoria");
+      var svcSel   = document.getElementById("fServicio");
+      var fechaInp = document.getElementById("fFecha");
+      if (!backdrop) return;
+
+      /* Servicios por categoría */
+      var SERVICES = {
+        corte: [
+          { v: "corte-peinado",   t: "Corte y Peinado Arène" },
+          { v: "cambio-look",     t: "Cambio de Look Completo" }
+        ],
+        color: [
+          { v: "balayage",        t: "Balayage Premium" },
+          { v: "coloracion",      t: "Coloración Orgánica" },
+          { v: "matiz",           t: "Matiz de Brillo" }
+        ],
+        tratamiento: [
+          { v: "hidratacion",     t: "Ritual de Hidratación Profunda" },
+          { v: "keratina",        t: "Tratamiento de Keratina" }
+        ]
+      };
+
+      /* Fecha mínima = hoy */
+      if (fechaInp) {
+        var today = new Date();
+        var dd = String(today.getDate()).padStart(2,"0");
+        var mm = String(today.getMonth()+1).padStart(2,"0");
+        fechaInp.min = today.getFullYear() + "-" + mm + "-" + dd;
+      }
+
+      /* Actualizar servicios al cambiar categoría */
+      if (catSel && svcSel) {
+        catSel.addEventListener("change", function () {
+          var cat = catSel.value;
+          svcSel.innerHTML = "";
+          if (!cat) {
+            svcSel.innerHTML = '<option value="">Primero elige una categoría…</option>';
+            return;
+          }
+          var opts = SERVICES[cat] || [];
+          svcSel.innerHTML = '<option value="">Selecciona un servicio…</option>';
+          opts.forEach(function (o) {
+            var el = document.createElement("option");
+            el.value = o.v; el.textContent = o.t;
+            svcSel.appendChild(el);
+          });
+        });
+      }
+
+      /* Abrir modal */
+      function openModal() {
+        backdrop.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+        /* Reset al abrir */
+        if (form) form.style.display = "";
+        if (success) success.classList.remove("is-shown");
+        if (catSel) { catSel.value = ""; catSel.dispatchEvent(new Event("change")); }
+      }
+      /* Exponer globalmente para que el chatbot pueda llamarla */
+      window.__openBookingModal = openModal;
+
+      /* Cerrar modal */
+      function closeModal() {
+        backdrop.classList.remove("is-open");
+        document.body.style.overflow = "";
+      }
+
+      /* Todos los botones [data-booking] abren el modal */
+      document.querySelectorAll("[data-booking]").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          openModal();
+        });
+      });
+
+      /* Botón X cierra */
+      if (closeBtn) closeBtn.addEventListener("click", closeModal);
+
+      /* Clic en el fondo cierra */
+      backdrop.addEventListener("click", function (e) {
+        if (e.target === backdrop) closeModal();
+      });
+
+      /* ESC cierra */
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && backdrop.classList.contains("is-open")) closeModal();
+      });
+
+      /* Envío del formulario */
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          /* Validación mínima: todos los campos requeridos */
+          var valid = true;
+          form.querySelectorAll("[required]").forEach(function (f) {
+            if (!f.value.trim()) { f.style.borderColor = "#c0392b"; valid = false; }
+            else f.style.borderColor = "";
+          });
+          if (!valid) return;
+          /* Simulación de envío — aquí conectarías tu backend o Fresha/Booksy */
+          form.style.display = "none";
+          if (success) success.classList.add("is-shown");
+          /* Cerrar automáticamente a los 4 segundos */
+          setTimeout(closeModal, 4000);
+        });
+        /* Limpiar borde rojo al escribir */
+        form.querySelectorAll("input, select").forEach(function (f) {
+          f.addEventListener("input", function () { f.style.borderColor = ""; });
+        });
+      }
+    }
+
+    /* ── CHATBOT — ASISTENTE VIRTUAL ── */
+    function initChatbot() {
+      var launcher = document.getElementById("chatLauncher");
+      var window_  = document.getElementById("chatWindow");
+      var closeBtn = document.getElementById("chatClose");
+      var body     = document.getElementById("chatBody");
+      var opts     = document.getElementById("chatOpts");
+      if (!launcher || !window_ || !body || !opts) return;
+
+      /* Estado de la conversación */
+      var state = { rostro: null, textura: null, step: 0 };
+
+      /* Árbol de diagnósticos */
+      var DIAG = {
+        "ovalado-liso":      "Para un rostro ovalado y cabello liso o fino, el **Corte Bob Clásico con flequillo lateral** realza tu simetría natural con una elegancia atemporal.",
+        "ovalado-ondulado":  "Para un rostro ovalado y cabello ondulado, los **Rizos Románticos con capas largas** potenciarán tu textura natural con movimiento y volumen equilibrado.",
+        "ovalado-rizado":    "Para un rostro ovalado y cabello rizado, el **Corte Curly en capas** con hidratación intensa define cada rizo y aporta un volumen controlado y lujoso.",
+        "redondo-liso":      "Para un rostro redondo y cabello fino, el **Long Bob con capas largas** estiliza las facciones y añade altura, creando una silueta más alargada.",
+        "redondo-ondulado":  "Para un rostro redondo y cabello ondulado, el **Lob con mechas Balayage** y capas en V aporta movimiento descendente que estiliza el contorno.",
+        "redondo-rizado":    "Para un rostro redondo y cabello rizado, un **corte Shag con capas** distribuye el volumen hacia arriba, equilibrando las proporciones con personalidad.",
+        "cuadrado-liso":     "Para un rostro cuadrado y cabello liso, las **ondas suaves con capas** suavizan los ángulos y enmarcan el rostro con feminidad y estructura.",
+        "cuadrado-ondulado": "Para un rostro cuadrado y cabello ondulado, el **corte en capas largas con volumen en puntas** suaviza la mandíbula y equilibra la fuerza del contorno.",
+        "cuadrado-rizado":   "Para un rostro cuadrado y cabello rizado, un **Bob rizado asimétrico** con flequillo lateral rompe la simetría del ángulo y añade dinamismo.",
+        "alargado-liso":     "Para un rostro alargado y cabello liso, el **Bob a la mandíbula o Lob** con volumen lateral añade anchura y equilibra la proporción del rostro.",
+        "alargado-ondulado": "Para un rostro alargado y cabello ondulado, las **ondas amplias con flequillo** aportan anchura visual y crean un marco más redondeado y armonioso.",
+        "alargado-rizado":   "Para un rostro alargado y cabello rizado, el **Afro o Curly con amplitud lateral** equilibra visualmente la longitud con volumen natural y vibrante."
+      };
+
+      /* Abrir y cerrar */
+      function openChat() {
+        window_.classList.add("is-open");
+        launcher.classList.add("is-open");
+        if (state.step === 0) startConversation();
+      }
+      function closeChat() {
+        window_.classList.remove("is-open");
+        launcher.classList.remove("is-open");
+      }
+
+      launcher.addEventListener("click", function () {
+        window_.classList.contains("is-open") ? closeChat() : openChat();
+      });
+      if (closeBtn) closeBtn.addEventListener("click", closeChat);
+
+      /* Añadir burbuja de bot */
+      function addBotMsg(text, delay) {
+        delay = delay || 0;
+        return new Promise(function (resolve) {
+          setTimeout(function () {
+            /* Indicador de escritura */
+            var typing = document.createElement("div");
+            typing.className = "chat-msg bot";
+            typing.innerHTML = '<div class="chat-typing"><span></span><span></span><span></span></div>';
+            body.appendChild(typing);
+            scrollBottom();
+
+            setTimeout(function () {
+              body.removeChild(typing);
+              var msg = document.createElement("div");
+              msg.className = "chat-msg bot";
+              /* Soporte básico de **negrita** */
+              var html = text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+              msg.innerHTML = '<div class="chat-bubble">' + html + '</div>';
+              body.appendChild(msg);
+              scrollBottom();
+              resolve();
+            }, 1100);
+          }, delay);
+        });
+      }
+
+      /* Añadir burbuja de usuario */
+      function addUserMsg(text) {
+        var msg = document.createElement("div");
+        msg.className = "chat-msg user";
+        msg.innerHTML = '<div class="chat-bubble">' + text + '</div>';
+        body.appendChild(msg);
+        scrollBottom();
+      }
+
+      /* Mostrar botones de opciones */
+      function showOpts(options, callback) {
+        opts.innerHTML = "";
+        options.forEach(function (o) {
+          var btn = document.createElement("button");
+          btn.className = "chat-opt-btn";
+          btn.textContent = o.label || o;
+          btn.addEventListener("click", function () {
+            opts.innerHTML = "";
+            addUserMsg(o.label || o);
+            callback(o.value || o);
+          });
+          opts.appendChild(btn);
+        });
+      }
+
+      function scrollBottom() {
+        setTimeout(function () { body.scrollTop = body.scrollHeight; }, 50);
+      }
+
+      /* Botón "Reservar este estilo" al final */
+      function showBookBtn() {
+        var wrap = document.createElement("div");
+        wrap.style.padding = "0 14px 14px";
+        var btn = document.createElement("button");
+        btn.className = "chat-book-btn";
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Reservar este estilo';
+        btn.addEventListener("click", function () {
+          closeChat();
+          if (typeof window.__openBookingModal === "function") window.__openBookingModal();
+        });
+        wrap.appendChild(btn);
+        var note = document.createElement("p");
+        note.className = "chat-note";
+        note.textContent = "Nuestro equipo confirmará tu cita en menos de 24h.";
+        opts.parentNode.insertBefore(wrap, opts);
+        opts.parentNode.insertBefore(note, opts);
+        scrollBottom();
+      }
+
+      /* Flujo de conversación */
+      function startConversation() {
+        state = { rostro: null, textura: null, step: 1 };
+        body.innerHTML = "";
+        opts.innerHTML = "";
+
+        addBotMsg("¡Hola! Soy tu asistente de estilo Arène. Para recomendarte el corte perfecto, ¿cuál es la forma de tu rostro?")
+          .then(function () {
+            showOpts(
+              ["Ovalado", "Redondo", "Cuadrado", "Alargado"],
+              function (val) {
+                state.rostro = val.toLowerCase();
+                askTextura();
+              }
+            );
+          });
+      }
+
+      function askTextura() {
+        addBotMsg("¡Perfecto! ¿Y cómo es la textura natural de tu cabello?")
+          .then(function () {
+            showOpts(
+              [
+                { label: "Liso / Fino",      value: "liso" },
+                { label: "Ondulado / Grueso", value: "ondulado" },
+                { label: "Rizado",            value: "rizado" }
+              ],
+              function (val) {
+                state.textura = val;
+                showDiagnosis();
+              }
+            );
+          });
+      }
+
+      function showDiagnosis() {
+        var key = state.rostro + "-" + state.textura;
+        var rec = DIAG[key] || "Para tu tipo de rostro y cabello, nuestras estilistas te diseñarán una propuesta personalizada en cabina. ¡Cada cabello es único!";
+
+        addBotMsg("Analizando tu perfil…", 200)
+          .then(function () {
+            return addBotMsg(rec);
+          })
+          .then(function () {
+            showBookBtn();
+          });
+      }
+
+      /* Reiniciar conversación al volver a abrir si ya terminó */
+      launcher.addEventListener("click", function () {
+        /* El openChat ya gestiona este caso */
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      safe(initNav,        "nav");
+      safe(initBurger,     "burger");
+      safe(initCursor,     "cursor");
+      safe(initReveal,     "reveal");
+      safe(initParallax,   "parallax");
+      safe(initTilt,       "tilt");
+      safe(initScroll,     "scroll");
+      safe(initStickyBook, "stickyBook");
+      safe(initModal,      "modal");
+      safe(initChatbot,    "chatbot");
+    });
+
+  })();
+  </script>
+
+  <!-- ══ MODAL DE RESERVA ══ -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <!-- Encabezado -->
+      <div class="modal-header">
+        <span class="modal-eyebrow">Arène Studio · Valladolid</span>
+        <h2 class="modal-title" id="modalTitle">Reservar tu<br><em>cita</em></h2>
+      </div>
+
+      <!-- Formulario -->
+      <form class="modal-form" id="bookingForm" novalidate>
+
+        <!-- Servicio -->
+        <div class="form-group">
+          <label class="form-label" for="fCategoria">Categoría de servicio</label>
+          <div class="form-select-wrap">
+            <select class="form-select" id="fCategoria" name="categoria" required>
+              <option value="">Selecciona una categoría…</option>
+              <option value="corte">Corte y Estilismo</option>
+              <option value="color">Colorimetría Avanzada</option>
+              <option value="tratamiento">Tratamientos Premium</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fServicio">Servicio específico</label>
+          <div class="form-select-wrap">
+            <select class="form-select" id="fServicio" name="servicio" required>
+              <option value="">Primero elige una categoría…</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-divider"></div>
+
+        <!-- Fecha y hora -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="fFecha">Fecha</label>
+            <input class="form-input" type="date" id="fFecha" name="fecha" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fHora">Hora</label>
+            <input class="form-input" type="time" id="fHora" name="hora" min="10:00" max="20:00" required />
+          </div>
+        </div>
+
+        <div class="form-divider"></div>
+
+        <!-- Datos personales -->
+        <div class="form-group">
+          <label class="form-label" for="fNombre">Nombre completo</label>
+          <input class="form-input" type="text" id="fNombre" name="nombre" placeholder="Tu nombre" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="fTelefono">Teléfono</label>
+            <input class="form-input" type="tel" id="fTelefono" name="telefono" placeholder="+34 000 000 000" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fEmail">Email</label>
+            <input class="form-input" type="email" id="fEmail" name="email" placeholder="tu@email.com" required />
+          </div>
+        </div>
+
+        <p class="form-note">Recibirás una confirmación por email y SMS en las próximas horas. Disponibilidad sujeta a confirmación.</p>
+
+        <button type="submit" class="form-submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <path d="M16 2v4M8 2v4M3 10h18"/>
+          </svg>
+          Confirmar Cita
+        </button>
+
+      </form>
+
+      <!-- Estado de éxito (oculto hasta envío) -->
+      <div class="modal-success" id="bookingSuccess">
+        <div class="modal-success-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+        </div>
+        <h3>Solicitud enviada</h3>
+        <p>Nos pondremos en contacto contigo en breve para confirmar tu cita en Arène Studio.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ BOTÓN FLOTANTE RESERVAR ══ -->
+  <a href="booking.html" class="sticky-book" id="stickyBook" aria-label="Reservar cita en Arène Studio" data-booking>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="18" rx="2"/>
+      <path d="M16 2v4M8 2v4M3 10h18"/>
+    </svg>
+    Reservar Cita
+  </a>
+
+  <!-- ══ CHATBOT — ASISTENTE VIRTUAL ══ -->
+
+  <!-- Botón launcher -->
+  <button class="chat-launcher" id="chatLauncher" aria-label="Abrir asistente de estilo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+  </button>
+
+  <!-- Ventana de chat -->
+  <div class="chat-window" id="chatWindow" role="dialog" aria-label="Asistente de estilo Arène">
+
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2C7 2 3 6 3 11c0 3 1.5 5.5 4 7v2l3-1h2c5 0 9-4 9-9s-4-9-9-9z"/>
+          </svg>
+        </div>
+        <div class="chat-header-text">
+          <div class="chat-title">Asesoría de Estilo Arène</div>
+          <div class="chat-status">En línea ahora</div>
+        </div>
+      </div>
+      <button class="chat-close" id="chatClose" aria-label="Cerrar chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="chat-body" id="chatBody"></div>
+
+    <div class="chat-options" id="chatOpts"></div>
+
+  </div>
+
+</body>
+</html>
